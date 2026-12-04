@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-TeaBrand</title>
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./index-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+    <!-- api 사용 금지 -->
+     <!-- 라이브러리는 다른 것도 가능, 폰트 어썸, 구글 폰트는 써도 되지만 채점에 제외. -->
+    <div class="global-container">
+        <header id="header">
+            <div id="header-inner" class="header_wrap">
+                <a href="#main" class="logo">LUEN</a>
+
+                <nav class="menu-container">
+                    <ul id="menu">
+                        <li><a href="#story">Story</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#product">Product</a></li>
+                        <li><a href="#supourt">문의</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header_actions">
+                    <!-- 목록 아이콘 다크 테마 -->
+                     <!-- svg 아이콘으로 javascript 에 if 문으로 변환 예정 -->
+                    <button id="theme_btn" type="button" aria-label="어두운 테마" aria-pressed="false">
+                        <span id="dark-theme"><img src="./images/moon-svgrepo-com.svg" alt="dark-theme" width="25px" height="25px"></span>
+                    </button>
+                    <!-- 목록 아이콘 svg -->
+                    <button id="small_menu_btn" type="button" aria-label="메뉴">
+                            <span class="menu_icon" >
+                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="200" height="200" viewBox="0 0 50 50">
+                                        <path d="M 3 9 A 1.0001 1.0001 0 1 0 3 11 L 47 11 A 1.0001 1.0001 0 1 0 47 9 L 3 9 z M 3 24 A 1.0001 1.0001 0 1 0 3 26 L 47 26 A 1.0001 1.0001 0 1 0 47 24 L 3 24 z M 3 39 A 1.0001 1.0001 0 1 0 3 41 L 47 41 A 1.0001 1.0001 0 1 0 47 39 L 3 39 z"></path>
+                                    </svg> -->
+                            </span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main">
+            <!-- main visual -->
+            <div class="main_section main_visual">
+                <div class="main_visual_slider">
+                    <div class="main_visual_item">
+                        <picture class="main_visual_bg" >
+                            <source media="(max-width: 768px) and (orientation: portrait)" srcset="./images/hero-mobile.jpg">
+                            <img src="./images/hero-desktop.jpg" alt="mainpage-image" fetchpriority="high" width="1440" height="600">
+                        </picture>
+
+                        <div class="wrap main_visual_content">
+                            <h1 id="hero-title">휴식의 한 잔</h1>
+                            <p>일상의 잠깐의 휴식을 더하다.</p>
+                            <a href="#tea-blends" class="main_button">DISCOVER MORE</a>
+                        </div>
+                    </div>
+                    <div class="main_visual_item main_visual_story" inert>
+                        <picture class="main_visual_bg" >
+                            <img src="./images/story.jpg" alt="" width="1212" height="606">
+                        </picture>
+                        <div class="wrap main_visual_content">
+                            <h2>한 잔을 우리는 시간</h2>
+                            <p>따뜻한 물을 붓고 찻잎의 향이 퍼질 때까지 잠깐 쉬어가세요.</p>
+                            <a class="main_button" href="#story">루엔 이야기</a>
+                        </div>
+                        <div class="cycle_controler" hidden></div>
+                    </div>
+                </div>
+            </div>
+            <!-- main BrandStory -->
+            <div id="story" class="main_section main-story">
+                <div class="story_layout">
+                    <img src="./images/story.jpg" alt="찻잔에 차를 따르는 모습" width="1212" height="606">
+                    <div id="title-container">
+                        <h2 id="story-title">차를 우리며 쉬어가는 시간</h2>
+                        <p>루엔은 찻잎에 꽃, 과일, 곡물의 향을 더해 잠깐의 휴식에 어울리는 한 잔을 만듭니다.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- main Collections -->
+            <div class="main-section main-collections">
+
+            </div>
+            <!-- main Product -->
+            <div class="main-section main-product">
+                <div class="collection-banner"></div>
+                    <div class="card-list">
+                    <ul id="collection-card">
+                        <li id="card">티1</li>
+                        <li id="card">티3</li>
+                        <li id="card">티3</li>
+                        <li id="card">티4</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        <footer id="footer"></footer>
+    </div>
+</body>
+</html>
