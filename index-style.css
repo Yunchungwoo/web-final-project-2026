@@ -1,11 +1,127 @@
-        @font-face {
-            font-family: "Pretendard Variable";
-            src: url("./fonts/PretendardVariable.woff2") format("woff2");
-            font-style: normal;
-            font-weight: 45 920;
-            font-display: swap;
-        }
+/* 공통 너비 (common.css) */
+.layout_max {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+}
 
+/**
+ * Swiper 11.1.14
+ * Most modern mobile touch slider and framework with hardware accelerated transitions
+ * https://swiperjs.com
+ *
+ * Copyright 2014-2024 Vladimir Kharlampidi
+ *
+ * Released under the MIT License
+ *
+ * Released on: September 12, 2024
+ */
+/* 이 페이지의 가로 슬라이더, 배너 페이지 표시 및 페이드에 쓰는 Swiper 규칙 */
+.swiper {
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+    z-index: 1;
+    display: block;
+}
+
+.swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    transition-property: transform;
+    transition-timing-function: var(--swiper-wrapper-transition-timing-function,initial);
+    box-sizing: content-box;
+}
+
+.swiper-android .swiper-slide,
+.swiper-ios .swiper-slide,
+.swiper-wrapper {
+    transform: translate3d(0px,0,0);
+}
+
+.swiper-horizontal {
+    touch-action: pan-y;
+}
+
+.swiper-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition-property: transform;
+    display: block;
+}
+
+.swiper-backface-hidden .swiper-slide {
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.swiper-pagination {
+    position: absolute;
+    text-align: center;
+    transition: .3s opacity;
+    transform: translate3d(0,0,0);
+    z-index: 10;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets {
+    bottom: var(--swiper-pagination-bottom,8px);
+    top: var(--swiper-pagination-top,auto);
+    left: 0;
+    width: 100%;
+}
+
+.swiper-pagination-bullet {
+    width: var(--swiper-pagination-bullet-width,var(--swiper-pagination-bullet-size,8px));
+    height: var(--swiper-pagination-bullet-height,var(--swiper-pagination-bullet-size,8px));
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    border-radius: var(--swiper-pagination-bullet-border-radius,50%);
+    background: var(--swiper-pagination-bullet-inactive-color,#000);
+    opacity: var(--swiper-pagination-bullet-inactive-opacity, .2);
+}
+
+.swiper-pagination-clickable .swiper-pagination-bullet {
+    cursor: pointer;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: var(--swiper-pagination-bullet-opacity, 1);
+    background: var(--swiper-pagination-color,var(--swiper-theme-color));
+}
+
+.swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet {
+    margin: 0 var(--swiper-pagination-bullet-horizontal-gap,4px);
+}
+
+.swiper .swiper-notification {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: -1000;
+}
+
+.swiper-fade .swiper-slide {
+    pointer-events: none;
+    transition-property: opacity;
+}
+
+.swiper-fade .swiper-slide-active {
+    pointer-events: auto;
+}
+
+/* 기존 LUEN 레이아웃 */
         :root {
             --header-height: 74px;
             --page-width: 1200px;
@@ -29,7 +145,7 @@
             min-height: 100vh;
             background: var(--background);
             color: var(--ink);
-            font-family: "Pretendard Variable", Pretendard,
+            font-family: Pretendard,
                         "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
         }
 
@@ -51,7 +167,7 @@
 
         .wrap,
         .cycle_controler {
-            max-width: 1200px;
+            max-width: var(--page-width);
         }
 
         .header_wrap, .cycle_controler {
@@ -85,10 +201,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 25px;
             margin: 0;
             padding: 0;
             list-style: none;
+        }
+
+        #menu > li + li {
+            margin-left: 25px;
         }
 
         #menu a {
@@ -106,7 +225,10 @@
         .menu_item_label {
             display: flex;
             align-items: center;
-            gap: 4px;
+        }
+
+        .menu_item_label > * + * {
+            margin-left: 4px;
         }
 
         #menu > li:hover > a,
@@ -307,7 +429,6 @@
             display: flex;
             pointer-events: auto;
             align-items: center;
-            gap: 4px;
             padding: 4px;
             background: var(--background);
             border: 1px solid var(--border);
@@ -485,7 +606,6 @@
             display: grid;
             min-width: 0;
             align-content: space-between;
-            gap: 1.8vw;
             padding: 3.1vw;
             padding-bottom: 1.6vw;
             background: var(--story-paper);
@@ -559,11 +679,12 @@
             position: static;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            margin-top: 1.8vw;
             pointer-events: auto;
         }
 
         .main_story_txt [data-story-count] {
+            margin-right: 8px;
             color: var(--story-muted);
             font-size: 0.75rem;
             font-variant-numeric: tabular-nums;
@@ -572,7 +693,6 @@
         }
 
         #main_story_control {
-            gap: 0;
             padding: 0;
             border: 0;
             background: transparent;
@@ -655,8 +775,11 @@
             }
 
             .main_story_txt {
-                gap: 26px;
                 padding: 45px 45px 23px;
+            }
+
+            .main_story_txt .cycle_controler {
+                margin-top: 26px;
             }
 
             .main_story_txt_inner h3 {
@@ -724,8 +847,11 @@
 
             .main_story_txt {
                 grid-area: 2 / 2 / 3 / 12;
-                gap: 12px;
                 padding: 22px 20px 10px;
+            }
+
+            .main_story_txt .cycle_controler {
+                margin-top: 12px;
             }
         }
 
@@ -879,3 +1005,436 @@
             transform: translateY(0);
         }
     }
+
+/* Collections */
+.main_section.main_sellers {
+    padding: 140px 0 100px;
+    scroll-margin-top: var(--header-height);
+    --collections-frame: #dedfd4;
+    --collections-paper: #faf8f2;
+}
+
+.dark-mode .main_section.main_sellers {
+    --collections-frame: #47564a;
+    --collections-paper: #24362c;
+}
+
+.main_sellers .main_section_head {
+    padding-bottom: 54px;
+}
+
+.main_sellers .main_section_head .main_section_title {
+    margin: 0;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.main_sellers_container {
+    position: relative;
+}
+
+.main_sellers_item {
+    display: flex;
+    height: auto;
+}
+
+.main_sellers_slider:not(.swiper-initialized) .main_sellers_item + .main_sellers_item,
+.main_sellers_slider:not(.swiper-initialized) + .main_sellers_controls {
+    display: none;
+}
+
+.main_sellers_photo,
+.main_sellers_content {
+    width: 50%;
+}
+
+.main_sellers_photo {
+    background-color: var(--collections-frame);
+    background-position: center;
+    background-size: cover;
+}
+
+.main_sellers_green {
+    background-image: url("./images/luen-story-tea-bowl.jpg");
+}
+
+.main_sellers_blend {
+    background-image: url("./images/luen-story-tea-blend.jpg");
+}
+
+.main_sellers_content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 545px;
+    padding: 62.5px 32px 104.5px;
+    border: 14px solid var(--collections-frame);
+    background: var(--collections-paper);
+    text-align: center;
+}
+
+.main_sellers_txt {
+    max-width: 350px;
+}
+
+.main_sellers_txt h3 {
+    font: 400 38px / 1.2 Georgia, serif;
+}
+
+.main_sellers_txt b {
+    display: block;
+    margin: 10px 0 20px;
+    font-size: 16px;
+}
+
+.main_sellers_txt p {
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.main_sellers_link {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 4px 12px;
+    border-bottom: 1px solid currentColor;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.main_sellers_slider.swiper-initialized .main_sellers_item:not(.swiper-slide-active) a {
+    visibility: hidden;
+}
+
+    .main_sellers_item.swiper-slide-active .main_sellers_txt > * {
+        animation: collectionsTextRise 0.5s ease-out both;
+    }
+
+    .main_sellers_item.swiper-slide-active .main_sellers_txt > p {
+        animation-delay: 0.14s;
+    }
+
+    .main_sellers_item.swiper-slide-active .main_sellers_link {
+        animation-delay: 0.28s;
+    }
+
+@keyframes collectionsTextRise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main_sellers_controls {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+.main_sellers_controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+}
+
+.main_sellers_controls button:hover {
+    background: var(--collections-frame);
+}
+
+.main_sellers_controls .main_sellers_toggle {
+    min-width: 76px;
+    border-right: 1px solid var(--collections-frame);
+    border-left: 1px solid var(--collections-frame);
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+    .main_section.main_sellers {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .main_sellers .main_section_head {
+        padding-bottom: 32px;
+    }
+
+    .main_sellers .main_section_head .main_section_title {
+        font-size: 28px;
+    }
+
+    .main_sellers_item {
+        flex-direction: column;
+    }
+
+    .main_sellers_photo,
+    .main_sellers_content {
+        width: 100%;
+    }
+
+    .main_sellers_photo {
+        height: 270px;
+    }
+
+    .main_sellers_content {
+        min-height: 357px;
+        padding: 48.5px 18px 86.5px;
+        border-width: 8px;
+    }
+
+    .main_sellers_txt h3 {
+        font-size: 30px;
+    }
+
+    .main_sellers_controls {
+        right: 14px;
+        bottom: 12px;
+    }
+}
+
+/* 상품 섹션 (main.css의 promotion 규칙을 LUEN에 맞게 정리) */
+.main_section.main_promotion {
+    padding: 84px 0 92px;
+    scroll-margin-top: var(--header-height);
+}
+
+.main_promotion .main_section_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.main_promotion .main_section_header h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.main_promotion .link_all {
+    color: gray;
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+.main_promotion_list:not(.swiper-initialized) {
+    overflow-x: auto;
+}
+
+.main_promotion_list:not(.swiper-initialized) .swiper-slide {
+    width: 25%;
+    padding-right: 14px;
+}
+
+.promotion_list .item_prd {
+    height: auto;
+}
+
+.promotion_list a {
+    display: block;
+}
+
+.promotion_list a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+.promotion_list .thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--panel);
+}
+
+.promotion_list .thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.promotion_list .tag_wrap {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.promotion_list .thumb_tag {
+    margin-top: 4px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #254739;
+    color: #fff;
+    font-size: 11px;
+}
+
+.promotion_list .thumb_tag:not(:last-child) {
+    margin-right: 4px;
+}
+
+.promotion_list .tag_freebie {
+    background: #f1f3e9;
+    color: #254739;
+}
+
+.promotion_list .prd_name {
+    min-height: 2.8em;
+    margin: 14px 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.promotion_list .price_origin {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    color: #56665b;
+}
+
+.promotion_list .discount_details {
+    margin-right: 6px;
+    color: #a04035;
+    font-weight: bold;
+}
+
+.promotion_list .price_sale {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dark-mode .promotion_list .price_origin {
+    color: #bccbbe;
+}
+
+.dark-mode .promotion_list .discount_details {
+    color: #f4ad9e;
+}
+
+.product_pagination {
+    display: none;
+}
+
+.product_controls {
+    display: none;
+}
+
+.product_controls_ready {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.product_controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--panel);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.product_controls button + button {
+    margin-left: 8px;
+}
+
+.product_controls button:hover {
+    background: var(--panel);
+}
+
+@media (min-width: 769px) {
+    .main_section.main_promotion {
+        margin-left: -28px;
+        margin-right: -28px;
+    }
+}
+
+@media (max-width: 767px) {
+    .main_section.main_promotion {
+        padding: 52px 20px 60px;
+    }
+
+    .main_promotion .main_section_header {
+        margin-bottom: 18px;
+    }
+
+    .main_promotion .main_section_header h2 {
+        font-size: 24px;
+    }
+
+    .main_promotion_list .swiper-wrapper {
+        display: grid;
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+    }
+
+    .main_promotion_list .item_prd {
+        height: auto !important;
+    }
+
+    .main_promotion_list:not(.swiper-initialized) .swiper-wrapper {
+        grid-auto-columns: 33.33%;
+    }
+
+    .main_promotion_list:not(.swiper-initialized) .swiper-slide {
+        width: 100%;
+        padding-right: 10px;
+    }
+
+    .main_promotion_list:not(.swiper-initialized) .swiper-slide:nth-child(even) {
+        margin-top: 20px;
+    }
+
+    .promotion_list .prd_name {
+        margin: 8px 0;
+        font-size: 13px;
+    }
+
+    .promotion_list .prd_price {
+        line-height: 1.2;
+    }
+
+    .promotion_list .price_origin {
+        margin-bottom: 1px;
+        font-size: 10px;
+    }
+
+    .promotion_list .discount_details,
+    .dark-mode .promotion_list .discount_details {
+        color: red;
+        font-size: 13px;
+    }
+
+    .promotion_list .price_sale {
+        font-size: 13px;
+    }
+
+    .product_pagination.swiper-pagination-bullets {
+        display: block;
+        position: static;
+        margin-top: 20px;
+        --swiper-pagination-color: var(--ink);
+        --swiper-pagination-bullet-inactive-color: var(--ink);
+        --swiper-pagination-bullet-inactive-opacity: 0.35;
+    }
+
+    .product_pagination .swiper-pagination-bullet {
+        margin: 0 4px;
+    }
+}
