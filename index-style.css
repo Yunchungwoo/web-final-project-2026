@@ -1357,6 +1357,43 @@
     background: var(--panel);
 }
 
+/* 푸터 */
+.footer {
+    padding: 54px 40px 70px;
+    background: #1f2722;
+    color: #c9d1c9;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer_brand {
+    margin-bottom: 14px;
+    color: #f4f3ea;
+    font: 400 30px / 1.2 Georgia, serif;
+    letter-spacing: 0.12em;
+}
+
+.footer p + p {
+    margin-top: 4px;
+}
+
+.footer .footer_copyright {
+    margin-top: 20px;
+    color: #aeb9ae;
+    font-size: 12px;
+}
+
+@media (max-width: 767px) {
+    .footer {
+        padding: 34px 20px 44px;
+    }
+
+    .footer_brand {
+        font-size: 25px;
+    }
+}
+
 @media (min-width: 769px) {
     .main_section.main_promotion {
         margin-left: -28px;
