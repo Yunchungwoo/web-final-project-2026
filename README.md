@@ -42,27 +42,24 @@
 
 ### 1단계. 버튼에 클릭 이벤트 연결
 
-[`index.html`](index.html)과 [`contact.html`](contact.html)은 같은 헤더를 쓰고, 헤더 오른쪽에 다크모드 버튼 `<button id="theme-btn" type="button">`이 있다. 두 페이지 모두 `</body>` 바로 앞에서 [`index.js`](index.js)를 불러오기 때문에, 스크립트가 실행될 때는 버튼이 이미 만들어져 있다.
+[`index.html`](index.html)과 [`contact.html`](contact.html)은 같은 헤더를 쓰고, 헤더 오른쪽에 다크모드 버튼 `<button id="theme-btn" type="button">`이 있다. 두 페이지 모두 [`index.js`](index.js)를 불러오도록 설정되어 있다.
 
-`index.js`는 `document.querySelector('#theme-btn')`으로 버튼을 찾아 `themeBtn`에 담고, `themeBtn.addEventListener('click', function () { … })`로 **클릭 이벤트**를 연결한다. 이벤트 대상은 `#theme-btn` 버튼, 이벤트 종류는 `click`이다.
+`index.js`는 `document.querySelector('#theme-btn')`으로 버튼을 찾아 `themeBtn`에 담고, `themeBtn.addEventListener('click', function () { ... })`로 **클릭 이벤트**를 연결했다. 이벤트 대상은 `#theme-btn` 버튼, 이벤트 종류는 `click`이다.
 
 ### 2단계. 콜백 함수 실행
 
-버튼을 누르면 `addEventListener`에 넘겨 둔 익명 함수가 실행된다. 이 함수가 하는 일은 두 가지다.
-
-1. `<body>`의 클래스를 바꾼다. (3단계)
-2. 바뀐 상태에 맞춰 버튼 설명 문구를 바꾼다. (5단계)
+버튼을 누르면 `addEventListener`에 넘겨 둔 익명 함수가 실행된다. 이 함수가 하는 일은 두 가지다. `<body>`의 클래스를 바꾸고 바뀐 상태에 맞춰 버튼 설명 문구를 바꾼다.
 
 ### 3단계. `<body>`에 `dark-mode` 클래스 추가·제거
 
-함수 안의 `document.body.classList.toggle('dark-mode')`가 클래스를 켜고 끈다. `toggle()`은 `<body>`에 `dark-mode`가 없으면 붙이고 `true`를, 이미 있으면 떼고 `false`를 돌려준다. 이 값을 `isDark`에 저장해 두고 5단계에서 쓴다.
+함수 안의 `document.body.classList.toggle('dark-mode')`가 클래스를 켜고 끈다. `toggle()`은 `<body>`에 `dark-mode`가 없으면 붙이고 `true`를, 이미 있으면 떼고 `false`를 돌려준다. 이 값을 변수 `isDark`에 저장해 두었다.
 
 ### 4단계. CSS가 `dark-mode` 클래스를 보고 색을 바꾸는 원리
 
 [`index-style.css`](index-style.css)는 색을 직접 쓰지 않고 CSS 변수로 관리한다.
 
 ```css
-:root      { --background: var(--white); --ink: var(--accent); } /* 기본: 흰 배경, 짙은 녹색 글자 */
+:root      { --background: var(--white); --ink: var(--accent); } /* 기본: 흰 배경(--white), 짙은 녹색(--accent) 글자 */
 .dark-mode { --background: #182620;      --ink: #f1f1e7; }        /* 다크모드 값 */
 body       { background: var(--background); color: var(--ink); }
 ```
@@ -77,7 +74,7 @@ body       { background: var(--background); color: var(--ink); }
 
 ### 5단계. 버튼 설명 문구 갱신
 
-마지막으로 `setButtonLabel(themeBtn, isDark ? '다크 모드 끄기' : '다크 모드 켜기')`를 호출한다. `setButtonLabel()`은 버튼 `id`와 연결된 `<label for="theme-btn">`을 찾아 글자를 바꾼다. 이 label은 화면에는 보이지 않고(`.sr-only`) 스크린 리더가 읽는 문구라서, 지금 누르면 어떤 상태가 되는지 알려 준다.
+마지막으로 `setButtonLabel(themeBtn, isDark ? '다크 모드 끄기' : '다크 모드 켜기')`를 호출한다. `setButtonLabel()`은 버튼 `id`와 연결된 `<label for="theme-btn">`을 찾아 글자를 바꾼다.
 
 `index.js`의 실제 코드
 
