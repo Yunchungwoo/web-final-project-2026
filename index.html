@@ -1,643 +1,454 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web-TeaBrand</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12.0.3/swiper-bundle.min.css">
+    <title>LUEN 티 스튜디오 | 블렌딩 티 컬렉션</title>
+    <meta name="description" content="LUEN 티 스튜디오 - 라벤더 얼그레이, 버터플라이피, 제주 황귤피차, 녹차까지 일상에 쉼을 더하는 블렌딩 티 컬렉션을 소개합니다.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Prompt:wght@700&display=swap">
     <link rel="stylesheet" href="./reset.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-    <link rel="stylesheet" href="./index-style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="./index-style3.css">
 </head>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12.0.3/swiper-bundle.min.js"></script>
 <body>
-    <!-- api 사용 금지 -->
-     <!-- 라이브러리는 다른 것도 가능, 폰트 어썸, 구글 폰트는 써도 되지만 채점에 제외. -->
-    <div class="global-container">
-        <header id="header">
-            <div id="header-inner" class="header_wrap">
-                <a href="#main" class="logo">LUEN</a>
+    <!-- Header / Navigation Bar -->
+    <header id="header">
+        <a href="#main" class="logo">LUEN</a>
 
-                <nav class="menu-container">
-                    <ul id="menu">
-                        <li><a href="#main_scroll_down_target">Story</a></li>
-                        <li><a href="#collection">Collection</a></li>
-                        <li><a href="#product">Product</a></li>
-                        <li><a href="#supourt">문의</a></li>
-                    </ul>
-                </nav>
+        <nav class="menu-container">
+            <ul id="menu">
+                <li><a href="#main-scroll-down-target">Story</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#product">Product</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
 
-                <div class="header_actions">
-                    <!-- 목록 아이콘 다크 테마 -->
-                     <!-- svg 아이콘으로 javascript 에 if 문으로 변환 예정 -->
-                    <button id="theme_btn" type="button">
-                        <span class="control_label theme-dark-label">다크모드 켜기</span>
-                        <span class="control_label theme-light-label">다크모드 끄기</span>
-                        <img class="theme-moon" src="./images/moon-svgrepo-com.svg"
-                            alt="" width="24" height="24">
+        <div class="header-actions">
+            <label for="theme-btn" class="sr-only">다크 모드 켜기</label>
+            <button id="theme-btn" type="button">
+                <img class="theme-moon" src="./images/moon-svgrepo-com.svg" alt="" width="24" height="24">
+                <svg class="theme-sun" viewBox="0 0 24 24" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2
+                            M5 5l1.4 1.4 M17.6 17.6L19 19
+                            M5 19l1.4-1.4 M17.6 6.4L19 5">
+                    </path>
+                </svg>
+            </button>
+            <label for="small-menu-btn" class="sr-only">메뉴 열기</label>
+            <button id="small-menu-btn" type="button">
+                <span class="menu-icon"></span>
+            </button>
+        </div>
+    </header>
 
-                        <svg class="theme-sun" viewBox="0 0 24 24" width="24" height="24"
-                            fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2
-                                    M5 5l1.4 1.4 M17.6 17.6L19 19
-                                    M5 19l1.4-1.4 M17.6 6.4L19 5">
-                            </path>
-                        </svg>
-                    </button>
-                    <!-- 목록 아이콘 svg -->
-                    <button id="small_menu_btn" type="button" aria-label="메뉴">
-                            <span class="menu_icon" >
-                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="200" height="200" viewBox="0 0 50 50">
-                                        <path d="M 3 9 A 1.0001 1.0001 0 1 0 3 11 L 47 11 A 1.0001 1.0001 0 1 0 47 9 L 3 9 z M 3 24 A 1.0001 1.0001 0 1 0 3 26 L 47 26 A 1.0001 1.0001 0 1 0 47 24 L 3 24 z M 3 39 A 1.0001 1.0001 0 1 0 3 41 L 47 41 A 1.0001 1.0001 0 1 0 47 39 L 3 39 z"></path>
-                                    </svg> -->
-                            </span>
-                    </button>
+    <main id="main">
+        <!-- Main Visual / Hero -->
+        <section class="main-visual-slider swiper">
+            <div class="swiper-wrapper">
+                <div class="main-visual-item swiper-slide">
+                    <picture class="main-visual-bg">
+                        <source media="(max-width: 768px) and (orientation: portrait)" srcset="./images/hero-lavender-earl-grey-mobile.jpg">
+                        <img src="./images/hero-lavender-earl-grey-desktop.jpg" alt="라벤더와 베르가못, 홍찻잎을 곁들인 라벤더 얼그레이 한 잔" width="1774" height="887">
+                    </picture>
+                    <div class="main-visual-content">
+                        <h1 class="hero-title">LAVENDER EARL GREY</h1>
+                        <p class="hero-desc">
+                            프로방스산 라벤더와 베르가못 향이 어우러져<br>
+                            일상에 깊은 평온을 전하기 위해 블렌딩된 차입니다.<br>
+                            라벤더 얼그레이는 클래식 홍차의 우아한 정점입니다.
+                        </p>
+                        <a href="#product" class="main-button slide-link">DISCOVER MORE</a>
+                    </div>
+                </div>
+                <div class="main-visual-item main-visual-story swiper-slide">
+                    <picture class="main-visual-bg">
+                        <source media="(max-width: 768px) and (orientation: portrait)" srcset="./images/hero-blue-butterfly-pea-mobile.jpg">
+                        <img src="./images/hero-blue-butterfly-pea-desktop.jpg" alt="버터플라이피 꽃 옆에 놓인 푸른 버터플라이피 티 한 잔" width="1774" height="887">
+                    </picture>
+                    <div class="main-visual-content">
+                        <h2 class="hero-title">BLUE BUTTERFLY PEA</h2>
+                        <p class="hero-desc">
+                            자연이 빚어낸 신비로운 푸른 수색과 맑은 여운을<br>
+                            찻잔 속에 고스란히 담아내기 위해 만들어진 허브티입니다.<br>
+                            버터플라이피는 오감을 깨우는 티 테이블의 예술입니다.
+                        </p>
+                        <a href="#main-scroll-down-target" class="main-button slide-link">DISCOVER MORE</a>
+                    </div>
                 </div>
             </div>
-        </header>
+            <div class="swiper-pagination"></div>
+            <label for="hero-toggle" class="sr-only">메인 비주얼 자동 재생 정지</label>
+            <button type="button" id="hero-toggle" class="ctrl-btn hero-toggle"><span>Ⅱ</span></button>
+        </section>
 
-        <main id="main">
-            <!-- main visual -->
-            <div class="main_section main_visual">
-                <div class="main_visual_slider swiper">
+        <!-- Brand Story -->
+        <section id="main-scroll-down-target" class="main-section main-story">
+            <h2 class="main-section-title main-story-title">story</h2>
+
+            <div class="main-story-container">
+                <div class="main-story-photo main-story-img swiper">
                     <div class="swiper-wrapper">
-                        <div class="main_visual_item swiper-slide">
-                            <picture class="main_visual_bg" >
-                                <source media="(max-width: 768px) and (orientation: portrait)" srcset="./images/hero-mobile.jpg">
-                                <img src="./images/hero-desktop.jpg" alt="mainpage-image" fetchpriority="high" width="1440" height="600">
-                            </picture>
-                            <div class="wrap main_visual_content">
-                                <h1 class="hero-title animate__animated animate__fadeInUp">휴식의 한 잔</h1>
-                                <p class="animate__animated animate__fadeInUp">일상의 잠깐의 휴식을 더하다.</p>
-                                <a href="#tea-blends" class="main_button  animate__animated animate__fadeInUp">DISCOVER MORE</a>
-                            </div>
+                        <div class="main-story-item swiper-slide">
+                            <img src="./images/brand-story-teacup.jpg" alt="" width="900" height="600">
                         </div>
-                        <div class="main_visual_item main_visual_story swiper-slide">
-                            <picture class="main_visual_bg" >
-                                <img src="./images/story.jpg" alt="" width="1212" height="606">
-                            </picture>
-                            <div class="wrap main_visual_content animate__animated animate__fadeInUp">
-                                <h2 class="hero-title animate__animated animate__fadeInUp">한 잔을 우리는 시간</h2>
-                                <p class="animate__animated animate__fadeInUp">따뜻한 물을 붓고 찻잎의 향이 퍼질 때까지 잠깐 쉬어가세요.</p>
-                                <a href="#main_scroll_down_target" class="main_button  animate__animated animate__fadeInUp">루엔 이야기</a>
-                            </div>
-                            <div class="cycle_controler" hidden></div>
+                        <div class="main-story-item swiper-slide">
+                            <img src="./images/brand-story-brewing.jpg" alt="" width="900" height="600">
                         </div>
                     </div>
-                    <div class="swiper-pagination"></div>
+                </div>
+
+                <div class="main-story-photo main-story-subimg swiper">
+                    <div class="swiper-wrapper">
+                        <div class="main-story-item swiper-slide">
+                            <img src="./images/brand-story-leaves-flowers.jpg" alt="" width="460" height="460">
+                        </div>
+                        <div class="main-story-item swiper-slide">
+                            <img src="./images/brand-story-citrus-rice.jpg" alt="" width="460" height="460">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-story-txt">
+                    <div class="main-story-txt-slider swiper">
+                        <div class="swiper-wrapper">
+                            <div class="main-story-item story-text swiper-slide">
+                                <h3>SIMPLE PERFECTION</h3>
+                                <p class="story-lead">향은 깊고 풍부하면서도 <br>마음은 편안하게 쉬어갈 수 있도록 최대한 심플하게</p>
+                                <p>
+                                    찻잎 선별, 덖음 온도, 블렌딩 비율까지
+                                    우리가 가진 경험과 지식을 모두 쏟았습니다.
+                                    인위적인 첨가물 없이
+                                    자연 그대로의 찻잎만으로 빚었기에
+                                    깊으면서도 편안한
+                                    한 잔의 완벽함을 전합니다.
+                                </p>
+                                <a href="./" class="jt-btn slide-link">DISCOVER MORE</a>
+                            </div>
+                            <div class="main-story-item story-text swiper-slide">
+                                <h3>WE CARE ABOUT WHY</h3>
+                                <p class="story-lead">
+                                    우리는 늘 생각합니다. <br>
+                                    우리가 왜 차를 마시는지를.
+                                </p>
+                                <p>
+                                    LUEN은 우리가 마실 수 있는 것만
+                                    만들어야 한다고 생각합니다.
+                                    우리가 권하고 싶은 것만 드릴 수 있습니다.
+                                </p>
+                                <p>
+                                    출발이 그러했고, 지금도 그러하듯
+                                    앞으로도
+                                    변함없이 최고의 차만 만들겠습니다.
+                                </p>
+                                <a href="./" class="jt-btn slide-link">DISCOVER MORE</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-controls">
+                        <output class="story-count" data-story-count>01 / 02</output>
+                        <div class="cycle-control" role="group">
+                            <label for="story-prev" class="sr-only">이전 이야기</label>
+                            <button type="button" id="story-prev" class="ctrl-btn cycle-btn cycle-prev"><span>←</span></button>
+                            <label for="story-toggle" class="sr-only">이야기 자동 재생 정지</label>
+                            <button type="button" id="story-toggle" class="ctrl-btn cycle-btn cycle-toggle is-playing">
+                                <span class="cycle-play">▶</span>
+                                <span class="cycle-pause">Ⅱ</span>
+                            </button>
+                            <label for="story-next" class="sr-only">다음 이야기</label>
+                            <button type="button" id="story-next" class="ctrl-btn cycle-btn cycle-next"><span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="story-parallax-logo">LUEN</span>
+            </div>
+        </section>
+
+        <!-- Collections -->
+        <section id="collection" class="main-section main-sellers">
+            <h2 class="main-section-title main-sellers-title">Collections</h2>
+
+            <div class="main-sellers-container layout-max">
+                <div class="main-sellers-slider swiper">
+                    <div class="swiper-wrapper">
+                        <article class="main-sellers-item swiper-slide">
+                            <img class="main-sellers-photo" src="./images/sellers-green-tea.jpg" alt="맑은 초록빛으로 우러난 녹차" width="1536" height="1024" loading="lazy">
+                            <div class="main-sellers-content">
+                                <h3>Green Tea</h3>
+                                <p class="main-sellers-name">녹차</p>
+                                <p class="main-sellers-desc">갓 우린 차에서 풋풋한 찻잎 향이 피어나고 차분하고 깔끔한 맛이 특징입니다. 따뜻한 찻잔에 은은하게 번지는 맑은 초록빛과 입안에 남는 부드럽고 은은한 여운을 천천히 느껴 보세요.
+</p>
+                                <a class="main-sellers-link slide-link" href="#product">DISCOVER MORE</a>
+                            </div>
+                        </article>
+
+                        <article class="main-sellers-item swiper-slide">
+                            <img class="main-sellers-photo" src="./images/sellers-tangerine-peel.jpg" alt="호박빛으로 우러난 제주 황귤피차" width="1536" height="1024" loading="lazy">
+                            <div class="main-sellers-content">
+                                <h3>Jeju Tangerine Peel Tea</h3>
+                                <p class="main-sellers-name">황귤피차</p>
+                                <p class="main-sellers-desc">제주의 바람과 햇살에 잘 말린 귤껍질에서 상큼하고 따뜻한 시트러스 향이 피어납니다. 짙은 호박빛 수색과 입안 가득 퍼지는 쌉쌀하면서도 달콤한 풍미를 느껴 보세요.</p>
+                                <a class="main-sellers-link slide-link" href="#product">DISCOVER MORE</a>
+                            </div>
+                        </article>
+
+                        <article class="main-sellers-item swiper-slide">
+                            <img class="main-sellers-photo" src="./images/sellers-lavender-earl-grey.jpg" alt="라벤더를 곁들인 라벤더 얼그레이" width="1536" height="1024" loading="lazy">
+                            <div class="main-sellers-content">
+                                <h3>Lavender Earl Grey</h3>
+                                <p class="main-sellers-name">라벤더 얼그레이</p>
+                                <p class="main-sellers-desc">싱그러운 베르가못 향 위로 보랏빛 라벤더의 우아한 허브 내음이 겹쳐집니다. 깊고 그윽한 홍차의 풍미와 마음을 차분하게 가라앉히는 향긋한 여운을 느껴 보세요.</p>
+                                <a class="main-sellers-link slide-link" href="#product">DISCOVER MORE</a>
+                            </div>
+                        </article>
+
+                        <article class="main-sellers-item swiper-slide">
+                            <img class="main-sellers-photo" src="./images/sellers-butterfly-pea.jpg" alt="코발트블루 빛의 버터플라이피 티" width="1536" height="1024" loading="lazy">
+                            <div class="main-sellers-content">
+                                <h3>Butterfly Pea</h3>
+                                <p class="main-sellers-name">버터플라이피</p>
+                                <p class="main-sellers-desc">뜨거운 물에 꽃잎이 우러나며 신비롭고 몽환적인 코발트블루 빛깔이 퍼집니다. 레몬즙 한 방울에 보랏빛으로 물드는 마법 같은 순간과 깔끔한 맛을 경험해 보세요.</p>
+                                <a class="main-sellers-link slide-link" href="#product">DISCOVER MORE</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="main-sellers-controls cycle-control" role="group">
+                    <label for="collection-prev" class="sr-only">이전 컬렉션</label>
+                    <button type="button" id="collection-prev" class="ctrl-btn cycle-btn main-sellers-prev">
+                        <span>←</span>
+                    </button>
+                    <label for="collection-toggle" class="sr-only">컬렉션 자동 재생 정지</label>
+                    <button type="button" id="collection-toggle" class="ctrl-btn cycle-btn cycle-toggle main-sellers-toggle">
+                        <span>Ⅱ</span>
+                    </button>
+                    <label for="collection-next" class="sr-only">다음 컬렉션</label>
+                    <button type="button" id="collection-next" class="ctrl-btn cycle-btn main-sellers-next">
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="product" class="main-section main-promotion">
+            <h2 id="product-title" class="main-promotion-title layout-max">BEST &amp; NEW</h2>
+
+            <div class="main-promotion-list swiper layout-max">
+                <div class="swiper-wrapper">
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-lavender-tin.jpg"
+                                    width="960" height="960" alt="">
+                            </div>
+                            <h3 class="prd-name">[시그니처] 프렌치 라벤더 얼그레이 블렌딩 티 틴케이스 (50g)</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">32,000원</del>
+                                <span class="discount-details">15%</span>
+                                <strong class="price-sale">27,200원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-aurora-butterfly-pea-glass.jpg"
+                                    width="960" height="960" alt="">
+                            </div>
+                            <h3 class="prd-name">[스페셜] 오로라 버터플라이피 허브티 &amp; 레몬 글라스 세트</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">45,000원</del>
+                                <span class="discount-details">20%</span>
+                                <strong class="price-sale">36,000원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-jeju-peel-teabags.jpg"
+                                    width="960" height="960" alt="">
+                            </div>
+                            <h3 class="prd-name">[제주한정] 햇살 담은 제주 유기농 황귤피차 20티백 박스</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">28,000원</del>
+                                <span class="discount-details">10%</span>
+                                <strong class="price-sale">25,200원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-sejak-teapot-set.jpg"
+                                    width="960" height="960" alt="">
+                            </div>
+                            <h3 class="prd-name">[베스트] 첫물 수확 프리미엄 세작 녹차 잎차 &amp; 다관 세트</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">68,000원</del>
+                                <span class="discount-details">25%</span>
+                                <strong class="price-sale">51,000원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-lavender-milk-tea-spoon.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[기프트] 라벤더 얼그레이 밀크티 베이스 &amp; 티스푼 패키지</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">38,000원</del>
+                                <span class="discount-details">15%</span>
+                                <strong class="price-sale">32,300원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-blue-moon-cold-brew.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[홈카페] 블루문 버터플라이피 콜드브루 티백 파우치 (30입)</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">34,000원</del>
+                                <span class="discount-details">15%</span>
+                                <strong class="price-sale">28,900원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-ginger-peel-warmer-set.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[윈터] 제주 황귤피 &amp; 로스티드 진저 블렌딩 티 워머 세트</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">54,000원</del>
+                                <span class="discount-details">20%</span>
+                                <strong class="price-sale">43,200원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-chamomile-honey.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[릴렉스] 골든 캐모마일 블라썸 &amp; 아카시아 허니 스틱 기프트</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">42,000원</del>
+                                <span class="discount-details">15%</span>
+                                <strong class="price-sale">35,700원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-vanilla-rooibos-tin.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[디카페인] 마다가스카르 바닐라 루이보스 티 틴케이스 (60g)</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">30,000원</del>
+                                <span class="discount-details">10%</span>
+                                <strong class="price-sale">27,000원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-hibiscus-berry-teabags.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                            </div>
+                            <h3 class="prd-name">[신제품] 루비 히비스커스 &amp; 와일드 베리 프루트 티 (15티백)</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">26,000원</del>
+                                <span class="discount-details">10%</span>
+                                <strong class="price-sale">23,400원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-uji-matcha-whisk-set.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[단독] 의식용 유기농 교토 우지 말차 파우더 &amp; 차선 세트</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">75,000원</del>
+                                <span class="discount-details">20%</span>
+                                <strong class="price-sale">60,000원</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="item-prd swiper-slide">
+                        <a href="#">
+                            <div class="thumb">
+                                <img src="./images/promotion-holiday-four-tea-set.jpg"
+                                    width="960" height="960" alt="" loading="lazy">
+                                <span class="thumb-tag">NEW</span>
+                            </div>
+                            <h3 class="prd-name">[홀리데이] 시그니처 4종 티 컬렉션 (얼그레이·버터플라이피·황귤피·녹차)</h3>
+                            <div class="prd-price">
+                                <del class="price-origin">88,000원</del>
+                                <span class="discount-details">25%</span>
+                                <strong class="price-sale">66,000원</strong>
+                            </div>
+                        </a>
+                    </article>
                 </div>
             </div>
 
-            <div class="main_section main_story" id="main_scroll_down_target" lang="ko" role="region" aria-labelledby="main_story_title">
-            <div class="main_section_head">
-                <div class="wrap">
-                    <h2 id="main_story_title" lang="en" class="main_section_title">story</h2>
-                </div><!-- .wrap -->
-            </div><!-- .main_section_head -->
+            <div class="product-pagination swiper-pagination"></div>
+        </section>
+    </main>
 
-            <div class="main_section_body">
-                <div class="wrap">
-                    <div class="main_story_container">
-
-                        <div class="main_story_box main_story_img" data-bottom-top="transform:translate3d(0,100px,0)" data-top-bottom="transform:translate3d(0,-150px,0)">
-                            <swiper-container class="main_story_slider main_story_img_slider_first" init="false"
-                                effect="slide" allow-touch-move="false" a11y="false">
-                                <swiper-slide class="main_story_item">
-                                    <img src="./images/luen-story-tea-leaves.jpg" alt="" />
-                                </swiper-slide>
-                                <swiper-slide class="main_story_item">
-                                    <img src="./images/luen-story-pouring-tea.jpg" alt="" />
-                                </swiper-slide>
-                            </swiper-container><!-- .main_story_slider -->
-                        </div><!-- .main_story_box -->
-
-                        <div class="main_story_box main_story_subimg" data-bottom-top="transform:translate3d(0,-80px,0)" data-top-bottom="transform:translate3d(0,0px,0)">
-                            <swiper-container class="main_story_slider main_story_img_slider_second" init="false"
-                                effect="slide" allow-touch-move="false" a11y="false">
-                                <swiper-slide class="main_story_item">
-                                    <img src="./images/luen-story-tea-bowl.jpg" alt="" />
-                                </swiper-slide>
-                                <swiper-slide class="main_story_item">
-                                    <img src="./images/luen-story-tea-blend.jpg" alt="" />
-                                </swiper-slide>
-                            </swiper-container><!-- .main_story_slider -->
-                        </div><!-- .main_story_box -->
-
-                        <div class="main_story_box main_story_txt">
-                            <swiper-container class="main_story_slider main_story_txt_slider" init="false"
-                                effect="fade" fade-effect-cross-fade="true" speed="650" rewind="true"
-                                simulate-touch="false" threshold="45" touch-angle="39" no-swiping-selector="a"
-                                autoplay-enabled="true" autoplay-delay="5000" autoplay-disable-on-interaction="false"
-                                autoplay-pause-on-mouse-enter="true" a11y-scroll-on-focus="false">
-                                <swiper-slide class="main_story_item">
-                                    <div class="main_story_table">
-                                        <div class="main_story_cell">
-                                            <div class="main_story_txt_inner">
-                                                <h3 lang="en">SIMPLE PERFECTION</h3>
-                                                <b>피부에 아주 효과적이면서도 <br />피부가 편안하게 느끼도록 최대한 심플하게</b>
-                                                <p>
-                                                    원료 선별, 함량 선정, 배합 기술 <br />
-                                                    우리가 가진 경험과 지식의 한계치를 <br class="main_story_xsmall_br" />
-                                                    모두 쏟아 <br class="main_story_xsmall_hide_br" />
-                                                    군더더기 없이 <br class="main_story_xsmall_br" />
-                                                    꼭 필요한 성분들만으로 만들었기에 <br />
-                                                    편안한 동시에 효과적일 수 있는 <br class="main_story_small_br" />
-                                                    스킨케어 제품으로써 이 완벽함
-                                                </p>
-                                                <b lang="en">IT’S SIMPLY PERFECT</b>
-                                                <a lang="en" href="index.html%3Fp=18.html" class="jt_btn jt_underline_btn jt_underline_btn_primary"><span>DISCOVER MORE</span></a>
-                                            </div><!-- .main_story_txt_inner -->
-                                        </div><!-- .main_story_cell-->
-                                    </div><!-- .main_story_table -->
-                                </swiper-slide>
-                                <swiper-slide class="main_story_item">
-                                    <div class="main_story_table">
-                                        <div class="main_story_cell">
-                                            <div class="main_story_txt_inner">
-                                                <h3 lang="en">WE CARE ABOUT WHY</h3>
-                                                <b>
-                                                    우리는 늘 생각합니다. <br />
-                                                    우리가 왜 화장품을 바르는가를.
-                                                </b>
-                                                <p>
-                                                    랑벨은 우리가 바를 수 있는 것만
-                                                    <br class="main_story_small_br" />
-                                                    만들어야 한다고 생각합니다. <br />
-                                                    우리가 바르고 싶은 것만 드릴 수 있습니다.
-                                                </p>
-                                                <p>
-                                                    출발이 그러했고, 지금도 그러하듯
-                                                    <br class="main_story_small_hide_br"/>
-                                                    앞으로도
-                                                    <br class="main_story_small_br" />
-                                                    변함없이 화장품다운 화장품만 만들겠습니다.
-                                                </p>
-                                                <a lang="en" href="index.html%3Fp=16.html" class="jt_btn jt_underline_btn jt_underline_btn_primary"><span>DISCOVER MORE</span></a>
-                                            </div><!-- .main_story_txt_inner -->
-                                        </div><!-- .main_story_cell-->
-                                    </div><!-- .main_story_table -->
-                                </swiper-slide>
-                            </swiper-container><!-- .main_story_slider -->
-
-                            <div class="cycle_controler story_controls">
-                                <span data-story-count>01 / 02</span>
-                                <div id="main_story_control" class="cycle_control" role="group" aria-label="브랜드 이야기 슬라이드">
-                                    <button type="button" class="cycle_btn cycle_prev" aria-label="이전 이야기">←</button>
-                                    <button type="button" class="cycle_btn cycle_toggle">
-                                        <span class="cycle_play">
-                                            <span class="control_label">자동 넘김 재생</span>
-                                            <span aria-hidden="true">▶</span>
-                                        </span>
-                                        <span class="cycle_pause">
-                                            <span class="control_label">자동 넘김 일시 정지</span>
-                                            <span aria-hidden="true">Ⅱ</span>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="cycle_btn cycle_next" aria-label="다음 이야기">→</button>
-                                </div><!-- .cycle_control -->
-                            </div><!-- .cycle_controler -->
-                        </div><!-- .main_story_box -->
-                    </div><!-- .main_story_container -->
-                </div><!-- .wrap -->
-
-                <figure class="story_parallax_logo">
-                    <span>LUEN</span>
-                </figure><!-- .story_parallax_logo -->
-            </div><!-- .main_section_body -->
-        </div><!-- .main_story -->
+    <footer id="footer" class="footer">
+        <p class="footer-brand" lang="en">LUEN</p>
+        <p>루엔 티 스튜디오 · 일상에 잠깐의 휴식을 더하는 차</p>
+        <address>
+            <p>문의 이메일 <a href="mailto:hello@luen.example">hello@luen.example</a></p>
+        </address>
+        <p class="footer-copyright" lang="en">&copy; 2026 LUEN Tea Studio. All rights reserved.</p>
+    </footer>
 
 
-            <!-- main Collections -->
-            <<section id="main_promotion" class="main_section main_promotion">
-		<div class="main_section_header layout_max">
-			<p class="title">BEST &amp; NEW</p>
-			<a href="/kr/ko/shop/item/list/best/sale" class="link_all"><span class="a11y_hidden">BEST 상품 목록으로 이동</span>전체 보기</a>
-		</div>
-		<div class="main_promotion_list promotion_list swiper-container layout_max swiper-initialized swiper-horizontal">
-			<div class="swiper-wrapper" id="swiper-wrapper-b348d4dbdbb1c395" aria-live="off" style="transition-duration: 0ms; transform: translate3d(-2304px, 0px, 0px); transition-delay: 0ms;">
-			<div href="/kr/ko/shop/item/teashop/22250" class="item_prd swiper-slide" role="group" aria-label="4 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="3">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22250">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/VL/IZ/1000_20261112110646654TO.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/VL/IZ/1000_20261112110646654TO.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 티 베리에이션 오 트리 컵 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap"></div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22250">
-								<p class="prd_name">[홀리데이] 티 베리에이션 오 트리 컵세트<p>
-								<div class="prd_price">
-									<del class="price_origin">62,000원</del>
-									<span class="discount_details">20%</span>
-									<span class="price_sale">49,600원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22248" class="item_prd swiper-slide" role="group" aria-label="5 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="4">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22248">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/QB/YY/1000_20261112104928182RP.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/QB/YY/1000_20261112104928182RP.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 호지 러버 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap"></div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22248">
-								<p class="prd_name">[홀리데이] 호지 러버 세트</p>
-								<div class="prd_price">
-									<del class="price_origin">72,000원</del>
-									<span class="discount_details">22%</span>
-									<span class="price_sale">56,160원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22252" class="item_prd swiper-slide" role="group" aria-label="6 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="5">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22252">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/YG/KU/1000_20261112111842889VW.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/YG/KU/1000_20261112111842889VW.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 티 에디션 허브가든 트리 컵 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap"></div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22252">
-								<p class="prd_name">[홀리데이] 티 에디션 허브가든 트리 컵 세트</p>
-								<div class="prd_price">
-									<del class="price_origin">66,000원</del>
-									<span class="discount_details">22%</span>
-									<span class="price_sale">51,480원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22251" class="item_prd swiper-slide" role="group" aria-label="7 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="6">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22251">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/GW/UA/1000_20261112111536036JI.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/GW/UA/1000_20261112111536036JI.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 프리미엄 티 컬렉션 트리 컵 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap"></div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22251">
-								<p class="prd_name">[홀리데이] 프리미엄 티 컬렉션 트리 컵 세트</p>
-								<div class="prd_price">
-									<del class="price_origin">50,000원</del>
-									<span class="discount_details">22%</span>
-									<span class="price_sale">39,000원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22289" class="item_prd swiper-slide" role="group" aria-label="8 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="7">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22289">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/QF/XI/1000_20261125162341498YJ.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/QF/XI/1000_20261125162341498YJ.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 티 에디션 헤리티지 &amp; 트리 컵 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-								<span class="thumb_tag tag_freebie">사은품 증정</span>
-							</div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22289">
-								<p class="prd_name">[홀리데이] 티 에디션 헤리티지 &amp; 트리 컵 세트</p>
-								<div class="prd_price">
-									<del class="price_origin">168,000원</del>
-									<span class="discount_details">18%</span>
-									<span class="price_sale">137,760원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22288" class="item_prd swiper-slide" role="group" aria-label="9 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="8">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22288">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/VH/MO/1000_20261125162332821GU.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/VH/MO/1000_20261125162332821GU.png" width="480" height="480" class="thumb_img" alt="[홀리데이] 티 에디션 스페셜 &amp; 트리 컵 세트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-								<span class="thumb_tag tag_freebie">사은품 증</span>
-							</div>
-							
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22288">
-								<p class="prd_name">[홀리데이] 티 에디션 스페셜 &amp; 트리 컵 세트</p>
-								<div class="prd_price">
-									<del class="price_origin">128,000원</del>
-									<span class="discount_details">19%</span>
-									<span class="price_sale">103,680원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22271" class="item_prd swiper-slide" role="group" aria-label="10 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="9">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22271">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/ZN/AR/1000_20261123172041041IF.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/ZN/AR/1000_20261123172041041IF.png" width="480" height="480" class="thumb_img" alt="호지&amp;윈터 티 박스" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-							</div>
-							
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22271">
-								<p class="prd_name">호지&amp;윈터 티 박스</p>
-								<div class="prd_price">	
-									<del class="price_origin">48,000원</del>
-									<span class="discount_details">17%</span>
-									<span class="price_sale">39,840원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22275" class="item_prd swiper-slide swiper-slide-prev" role="group" aria-label="11 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="10">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22275">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/DG/HV/1000_20261123172105646PA.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/DG/HV/1000_20261123172105646PA.png" width="480" height="480" class="thumb_img" alt="호지&amp;말차 쉐이커 티 박스" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-							</div>
-							
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22275">
-								<p class="prd_name">호지&amp;말차 쉐이커 티 박스</p>
-								<div class="prd_price">
-									<del class="price_origin">61,500원</del>
-									<span class="discount_details">19%</span>
-									<span class="price_sale">49,815원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22262" class="item_prd swiper-slide swiper-slide-active" role="group" aria-label="12 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="11">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22262">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/US/WE/1000_20261123171933924AA.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/US/WE/1000_20261123171933924AA.png" width="480" height="480" class="thumb_img" alt="호지 올인원 머그 한상" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-							</div>
-							
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22262">
-								<p class="prd_name">호지 올인원 머그 한상</p>
-								<div class="prd_price">		
-									<del class="price_origin">72,000원</del>
-									<span class="discount_details">17%</span>
-									<span class="price_sale">59,760원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/21863" class="item_prd swiper-slide swiper-slide-next" role="group" aria-label="1 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="0">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/21863">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/JG/VZ/1000_20261201102138831PK.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/JG/VZ/1000_20261201102138831PK.png" width="480" height="480" class="thumb_img" alt="[한정 보자기] 말차 리추얼 기프트" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-							</div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/21863">
-								<p class="prd_name">[한정 보자기] 말차 리추얼 기프트</p>
-								<div class="prd_price">
-									<del class="price_origin">56,500원</del>
-									<span class="discount_details">35%</span>
-									<span class="price_sale">36,725원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/teashop/22254" class="item_prd swiper-slide" role="group" aria-label="2 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="1">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/teashop/22254">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/JP/WT/1000_20261112115240502UK.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/JP/WT/1000_20261112115240502UK.png" width="480" height="480" class="thumb_img" alt="헤이즐넛 호지차" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-							</div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/teashop/22254">
-								<p class="prd_name">헤이즐넛 호지차</p>
-								<div class="prd_price">
-									<del class="price_origin">11,000원</del>
-									<span class="discount_details">20%</span>
-									<span class="price_sale">8,800원</span>
-								</div>
-							</a>
-						</div>
-					</div><div href="/kr/ko/shop/item/themashop/22279" class="item_prd swiper-slide" role="group" aria-label="3 / 12" style="width: 278px; margin-right: 10px;" data-swiper-slide-index="2">
-						<div class="thumb">
-							<a href="/kr/ko/shop/item/themashop/22279">
-								<img srcset="https://image.osulloc.com/upload/kr/ko/adminImage/NK/YM/1000_20261119132458242MR.webp" src="https://image.osulloc.com/upload/kr/ko/adminImage/NK/YM/1000_20261119132458242MR.png" width="480" height="480" class="thumb_img" alt="퍼리키 파우치 키링" style="user-select: none;">
-							</a>
-							<!--태그-->
-							<div class="tag_wrap">
-								<span class="thumb_tag tag_new">NEW</span>
-							</div>
-						</div>
-						<div class="info">
-							<a href="/kr/ko/shop/item/themashop/22279">
-								<p class="prd_name">퍼리키 파우치 키링</p>
-								<div class="prd_price">
-									<span class="price_sale">24,000원</span>
-								</div>
-							</a>
-						</div>
-					</div></div><!--//swiper-wrapper-->
-			<div class="main_best_pagination"></div>
-		<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div><!--//main_promotion_list-->
-	</section>
-
-    
-            <!-- main Product -->
-            <div class="main-section main-product">
-                <div class="collection-banner"></div>
-                    <div class="card-list">
-                    <ul id="collection-card">
-                        <li id="card">티1</li>
-                        <li id="card">티3</li>
-                        <li id="card">티3</li>
-                        <li id="card">티4</li>
-                    </ul>
-                </div>
-            </div>
-        </main>
-        <footer id="footer"></footer>
-    </div>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12.0.3/swiper-element-bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12.0.3/swiper-bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script>
-    const themeButton = document.querySelector('#theme_btn');
-
-    themeButton.addEventListener('click', function () {
-        document.body.classList.toggle('dark-mode');
-    });
-
-    function initStory() {
-        const story = document.querySelector('#main_scroll_down_target');
-        const copy = story.querySelector('.main_story_txt_slider');
-
-        if (!copy.initialize) {
-            return;
-        }
-
-        const photos = story.querySelectorAll('.main_story_img .main_story_slider, .main_story_subimg .main_story_slider');
-        const controls = story.querySelector('.story_controls');
-        const count = controls.querySelector('[data-story-count]');
-        const previousButton = controls.querySelector('.cycle_prev');
-        const nextButton = controls.querySelector('.cycle_next');
-        const playButton = controls.querySelector('.cycle_toggle');
-
-        function formatNumber(number) {
-            if (number < 10) {
-                return '0' + number;
-            }
-            return number;
-        }
-
-        function updateSlides(swiper) {
-            photos.forEach(function (photo) {
-                photo.swiper.slideTo(swiper.realIndex, swiper.params.speed);
-            });
-
-            const current = formatNumber(swiper.realIndex + 1);
-            const total = formatNumber(swiper.slides.length);
-            count.textContent = current + ' / ' + total;
-        }
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        const storyMotion = gsap.matchMedia();
-
-        storyMotion.add('(min-width: 768px)', function () {
-            gsap.fromTo('.story_parallax_logo', { x: 300 }, {
-                x: -500,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#main_scroll_down_target',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true
-                }
-            });
-        });
-
-        storyMotion.add('(prefers-reduced-motion: no-preference)', function () {
-            const imageMotion = gsap.timeline({
-                defaults: { ease: 'none' },
-                scrollTrigger: {
-                    trigger: story,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true
-                }
-            });
-
-            imageMotion
-                .fromTo(story.querySelector('.main_story_img'), { y: 80 }, { y: -80 }, 0)
-                .fromTo(story.querySelector('.main_story_subimg'), { y: -68 }, { y: 68 }, 0);
-        });
-
-        story.classList.add('story_swiper_ready');
-        photos.forEach(function (photo) {
-            photo.initialize();
-        });
-
-        copy.addEventListener('swiperslidechange', function (event) {
-            updateSlides(event.detail[0]);
-        });
-        
-        copy.initialize();
-        copy.swiper.autoplay.stop();
-        updateSlides(copy.swiper);
-
-        previousButton.addEventListener('click', function () {
-            copy.swiper.slidePrev();
-        });
-        nextButton.addEventListener('click', function () {
-            copy.swiper.slideNext();
-        });
-        playButton.addEventListener('click', function () {
-            playButton.classList.toggle('is-playing');
-
-            if (playButton.classList.contains('is-playing')) {
-                copy.swiper.autoplay.start();
-            } else {
-                copy.swiper.autoplay.stop();
-            }
-        });
-
-        const links = copy.querySelectorAll('a');
-        links.forEach(function (link) {
-            link.addEventListener('focus', function () {
-                if (copy.swiper.autoplay.running) {
-                    copy.swiper.autoplay.stop();
-                }
-            });
-            link.addEventListener('blur', function () {
-                if (playButton.classList.contains('is-playing')) {
-                    copy.swiper.autoplay.start();
-                }
-            });
-        });
-
-        controls.classList.add('story_controls_ready');
-    }
-
-    const mainVisualBreakpoints = { 768: {} };
-
-    function initMainVisualSwiper(activeIndex) {
-        const swiper = new Swiper('.main_visual_slider', {
-            init: false,
-            initialSlide: activeIndex,
-            speed: 900,
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true
-            },
-            a11y: {
-                paginationBulletMessage: '{{index}}번 슬라이드로 이동',
-                scrollOnFocus: false
-            }
-        });
-
-        const breakpoint = swiper.getBreakpoint(mainVisualBreakpoints);
-        if (breakpoint === 'max') {
-            swiper.params.effect = 'fade';
-            swiper.params.speed = 1000;
-        }
-
-        swiper.init();
-        swiper.on('resize', function () {
-            if (swiper.getBreakpoint(mainVisualBreakpoints) !== breakpoint) {
-                const currentSlide = swiper.activeIndex;
-                swiper.destroy(true, true);
-                initMainVisualSwiper(currentSlide);
-            }
-        });
-    }
-
-    initStory();
-
-    if (window.Swiper) {
-        initMainVisualSwiper(0);
-    }
-
-    if (window.AOS) {
-        AOS.init();
-    }
-</script>
+<script src="./index.js"></script>
 </body>
 </html>
