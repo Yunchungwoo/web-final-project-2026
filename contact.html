@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문의하기 | LUEN 티 스튜디오</title>
+    <meta name="description" content="LUEN 티 스튜디오 문의 페이지 - 차의 맛과 향, 우리는 법, 주문과 배송에 대해 편하게 물어보세요.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Prompt:wght@700&display=swap">
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./index-style.css">
+    <link rel="stylesheet" href="./contact-style.css">
+</head>
+<body>
+    <header id="header">
+        <a href="./index.html" class="logo">LUEN</a>
+
+        <nav class="menu-container">
+            <ul id="menu">
+                <li><a href="./index.html#main-scroll-down-target">Story</a></li>
+                <li><a href="./index.html#collection">Collection</a></li>
+                <li><a href="./index.html#product">Product</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <label for="theme-btn" class="sr-only">다크 모드 켜기</label>
+            <button id="theme-btn" type="button">
+                <img class="theme-moon" src="./images/moon-svgrepo-com.svg" alt="" width="24" height="24">
+                <svg class="theme-sun" viewBox="0 0 24 24" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2
+                            M5 5l1.4 1.4 M17.6 17.6L19 19
+                            M5 19l1.4-1.4 M17.6 6.4L19 5">
+                    </path>
+                </svg>
+            </button>
+            <label for="small-menu-btn" class="sr-only">메뉴 열기</label>
+            <button id="small-menu-btn" type="button">
+                <span class="menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-hero">
+            <h1 class="contact-hero__title">CONTACT<br> LUEN</h1>
+            <img src="./images/luen-contact-tea-collection.png"
+                width="1902" height="827"
+                alt="세작 녹차, 라벤더 얼그레이, 황귤피, 버터플라이피 허브티 패키지와 찻잔">
+        </div>
+
+        <div class="contact-intro">
+            <p>취향에 맞는 차를 찾고 계신가요?<br>
+                차의 맛과 향, 우리는 법도 알려드릴게요.<br>
+                주문과 배송도 편하게 물어보세요.</p>
+        </div>
+
+        <section class="contact-section">
+            <h2 id="contact-title" class="contact-title">Contact Us</h2>
+            <form method="post" id="contact-us-page" class="contact-form">
+                <div class="float__wrapper">
+                    <label for="name">Name</label>
+                    <p id="name-error" class="field-error">이름을 입력해 주세요.</p>
+                    <input type="text" id="name" name="contact[full-name]">
+                </div>
+                <div class="float__wrapper">
+                    <label for="email">Email</label>
+                    <p id="email-error" class="field-error">이메일을 입력해 주세요.</p>
+                    <input type="email" id="email" name="contact[email]">
+                </div>
+                <div class="float__wrapper">
+                    <label for="message">Message</label>
+                    <p id="message-error" class="field-error">문의 내용을 입력해 주세요.</p>
+                    <textarea id="message" rows="10" name="contact[body]"></textarea>
+                </div>
+                <button type="button" class="btn btn-send">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="default-modal">
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">문의가 접수되었습니다</h2>
+                    <label for="modal-close-btn" class="sr-only">닫기</label>
+                    <button type="button" id="modal-close-btn" class="modal-close-btn">
+                        <svg class="modal-close-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 6l12 12M18 6L6 18"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">
+                        소중한 문의 감사합니다.
+                        입력하신 이메일로 영업일 기준 1~2일 안에 답변드릴게요.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-accept">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="footer">
+        <p class="footer-brand" lang="en">LUEN</p>
+        <p>루엔 티 스튜디오 · 일상에 잠깐의 휴식을 더하는 차</p>
+        <address>
+            <p>문의 이메일 <a href="mailto:hello@luen.example">hello@luen.example</a></p>
+        </address>
+        <p class="footer-copyright" lang="en">&copy; 2026 LUEN Tea Studio. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="./index.js"></script>
+    <script src="./contact-script.js"></script>
+</body>
+</html>
